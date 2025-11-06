@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('로그인 - FamilyHub')}"></head>
+
+<body class="bg-light">
+
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <!-- Logo -->
+                    <div class="text-center mb-4">
+                        <h1 class="display-5"><i class="fas fa-home"></i> FamilyHub</h1>
+                        <p class="text-muted">가족을 위한 통합 허브</p>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div th:if="${message}" class="alert alert-success" role="alert">
+                        <span th:text="${message}"></span>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                        이메일 또는 비밀번호가 올바르지 않습니다.
+                    </div>
+
+                    <!-- Logout Message -->
+                    <div th:if="${param.logout}" class="alert alert-info" role="alert">
+                        로그아웃되었습니다.
+                    </div>
+
+                    <!-- Login Form -->
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">이메일</label>
+                            <input type="email" class="form-control" id="email" name="username"
+                                   placeholder="user@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">비밀번호</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="password" name="password"
+                                       placeholder="비밀번호" required>
+                                <button class="btn btn-outline-secondary" type="button"
+                                        onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="toggleIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe"
+                                   name="remember-me">
+                            <label class="form-check-label" for="rememberMe">
+                                로그인 상태 유지
+                            </label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                로그인
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Additional Links -->
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-muted small">비밀번호를 잊으셨나요?</a>
+                        <span class="text-muted mx-2">|</span>
+                        <a th:href="@{/signup}" class="text-primary small">회원가입</a>
+                    </div>
+
+                    <!-- Social Login (v2) -->
+                    <div class="mt-4">
+                        <hr class="my-4">
+                        <p class="text-center text-muted small">소셜 로그인 (준비중)</p>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button class="btn btn-outline-secondary w-100" disabled>
+                                    <i class="fab fa-google"></i> Google
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-outline-warning w-100" disabled>
+                                    <i class="fas fa-comment"></i> Kakao
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <p class="text-muted small">© 2025 FamilyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+<script>
+function togglePassword() {
+    const passwordField = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+}
+</script>
+
+</body>
+</html>

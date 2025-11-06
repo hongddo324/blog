@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('피드 - FamilyHub')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-md-8 mx-auto">
+            <!-- Post Creation Card -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-secondary me-3"
+                             style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <input type="text" class="form-control" placeholder="무엇을 공유하시겠어요?"
+                               data-bs-toggle="modal" data-bs-target="#createPostModal" readonly>
+                    </div>
+                    <div class="d-flex justify-content-around">
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#createPostModal">
+                            <i class="fas fa-image text-success"></i> 사진/영상
+                        </button>
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#createPostModal">
+                            <i class="fas fa-map-marker-alt text-danger"></i> 위치
+                        </button>
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#createPostModal">
+                            <i class="fas fa-smile text-warning"></i> 기분/활동
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts Feed -->
+            <div class="feed-container">
+                <!-- Sample Post -->
+                <div class="card mb-3">
+                    <div class="card-header bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-primary me-2"
+                                     style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">홍길동</h6>
+                                    <small class="text-muted">2시간 전</small>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-sm" type="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">수정</a></li>
+                                    <li><a class="dropdown-item" href="#">삭제</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#">신고</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p>오늘 가족과 함께한 제주 여행 🏝️ #여행 #제주도</p>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="bg-secondary" style="height: 200px; border-radius: 8px;"></div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-secondary" style="height: 200px; border-radius: 8px;"></div>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <i class="fas fa-map-marker-alt text-danger"></i>
+                            <small class="text-muted">제주도</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span><i class="fas fa-thumbs-up text-primary"></i> 5</span>
+                            <span class="text-muted">댓글 3개</span>
+                        </div>
+                        <div class="d-flex justify-content-around border-top pt-2">
+                            <button class="btn btn-sm btn-light flex-fill me-1">
+                                <i class="fas fa-thumbs-up"></i> 좋아요
+                            </button>
+                            <button class="btn btn-sm btn-light flex-fill me-1">
+                                <i class="fas fa-comment"></i> 댓글
+                            </button>
+                            <button class="btn btn-sm btn-light flex-fill">
+                                <i class="fas fa-bookmark"></i> 북마크
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="text-center py-5">
+                    <i class="fas fa-stream fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">더 이상 게시글이 없습니다</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Post Modal -->
+<div class="modal fade" id="createPostModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">게시글 작성</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <textarea class="form-control" rows="3" placeholder="무엇을 공유하시겠어요?"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="fas fa-image"></i> 사진/영상 추가
+                        </button>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">공개 범위</label>
+                        <select class="form-select">
+                            <option selected>그룹 전체</option>
+                            <option>핵가족만</option>
+                            <option>특정 멤버</option>
+                            <option>비공개</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                <button type="button" class="btn btn-primary">게시하기</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+</body>
+</html>

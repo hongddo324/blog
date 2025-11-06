@@ -1,0 +1,249 @@
+spring:
+  application:
+    name: FamilyHub
+
+  # Database Configuration (예시 - 실제 DB 정보로 변경 필요)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/familyhub
+    username: familyhub_user
+    password: your_password_here
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate  # 프로덕션에서는 validate 사용, 개발 시 update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+    open-in-view: false
+
+  # Redis Configuration (예시 - 실제 Redis 정보로 변경 필요)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 2
+
+  # Session Configuration
+  session:
+    store-type: redis
+    redis:
+      namespace: familyhub:session
+      flush-mode: on_save
+    timeout: 7d  # 7 days
+
+  # File Upload Configuration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 200MB
+      file-size-threshold: 2KB
+
+  # Thymeleaf Configuration
+  thymeleaf:
+    cache: false  # 개발 시 false, 프로덕션에서는 true
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
+  # Static Resources
+  web:
+    resources:
+      static-locations: classpath:/static/
+      cache:
+        period: 3600  # 1 hour
+
+  # Security
+  security:
+    filter:
+      order: 5
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+    session:
+      timeout: 7d
+      cookie:
+        http-only: true
+        secure: false  # 프로덕션에서는 true (HTTPS)
+        same-site: lax
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.familyhub: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/familyhub.log
+    max-size: 10MB
+    max-history: 30
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# Custom Application Properties
+app:
+  jwt:
+    secret: your-secret-key-change-this-in-production-minimum-256-bits-required-for-hs256
+    expiration: 86400000  # 1 day in milliseconds
+    refresh-expiration: 604800000  # 7 days in milliseconds
+
+  file:
+    upload-dir: ./uploads
+    allowed-extensions: jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,mp4,mov
+    max-file-size: 20971520  # 20MB in bytes
+    max-video-size: 209715200  # 200MB in bytes
+
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:8080
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+    max-age: 3600
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/familyhub_dev
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.familyhub: DEBUG
+
+---
+# Production Profile
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: jdbc:postgresql://your-production-db-host:5432/familyhub
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  thymeleaf:
+    cache: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+logging:
+  level:
+    root: WARN
+    com.familyhub: INFO
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS}
+
+---
+# Test Profile
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+
+logging:
+  level:
+    com.familyhub: DEBUG
